@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logic-Gate Escape Rooms</title>
+
+<style>
+*{
+  margin:0;
+    padding:0;
+      box-sizing:border-box;
+        font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+          background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+            color:white;
+              min-height:100vh;
+              }
+
+              header{
+                text-align:center;
+                  padding:50px 20px;
+                  }
+
+                  header h1{
+                    color:#00f5d4;
+                      font-size:2.8rem;
+                      }
+
+                      header p{
+                        margin-top:10px;
+                          color:#dcdcff;
+                          }
+
+                          .container{
+                            max-width:800px;
+                              margin:30px auto;
+                                background:rgba(255,255,255,0.08);
+                                  padding:30px;
+                                    border-radius:20px;
+                                      box-shadow:0 20px 40px rgba(0,0,0,0.4);
+                                        animation:fadeUp 1s ease;
+                                        }
+
+                                        h2{
+                                          color:#f72585;
+                                            margin-bottom:15px;
+                                            }
+
+                                            input{
+                                              width:100%;
+                                                padding:12px;
+                                                  border-radius:10px;
+                                                    border:none;
+                                                      margin-top:15px;
+                                                        font-size:1rem;
+                                                        }
+
+                                                        button{
+                                                          margin-top:15px;
+                                                            padding:12px 25px;
+                                                              border:none;
+                                                                border-radius:25px;
+                                                                  background:#00f5d4;
+                                                                    font-weight:bold;
+                                                                      cursor:pointer;
+                                                                      }
+
+                                                                      button:hover{
+                                                                        box-shadow:0 0 15px #00f5d4;
+                                                                        }
+
+                                                                        .life{
+                                                                          margin-top:10px;
+                                                                            color:#ffd166;
+                                                                            }
+
+                                                                            .status{
+                                                                              margin-top:12px;
+                                                                                font-weight:bold;
+                                                                                }
+
+                                                                                footer{
+                                                                                  text-align:center;
+                                                                                    padding:20px;
+                                                                                      color:#aaa;
+                                                                                      }
+
+                                                                                      @keyframes fadeUp{
+                                                                                        from{opacity:0;transform:translateY(40px);}
+                                                                                          to{opacity:1;transform:translateY(0);}
+                                                                                          }
+                                                                                          </style>
+                                                                                          </head>
+
+                                                                                          <body>
+
+                                                                                          <header>
+                                                                                          <h1>🧠 Logic-Gate Escape Rooms</h1>
+                                                                                          <p>20 Critical-Thinking Challenges • Voice-Guided Learning</p>
+                                                                                          </header>
+
+                                                                                          <div class="container">
+                                                                                          <h2 id="qTitle">Room 1</h2>
+                                                                                          <p id="question"></p>
+
+                                                                                          <input id="answer" placeholder="Type your answer">
+                                                                                          <button onclick="checkAnswer()">Submit</button>
+
+                                                                                          <div class="life" id="life">❤️❤️❤️</div>
+                                                                                          <div class="status" id="status"></div>
+                                                                                          </div>
+
+                                                                                          <footer>
+                                                                                          <p>Gamifying thinking • Built for classrooms 🚀</p>
+                                                                                          </footer>
+
+                                                                                          <script>
+                                                                                          /* ---------- VOICE ---------- */
+                                                                                          function speak(text){
+                                                                                            let msg=new SpeechSynthesisUtterance(text);
+                                                                                              msg.rate=0.9;
+                                                                                                msg.pitch=1;
+                                                                                                  speechSynthesis.speak(msg);
+                                                                                                  }
+
+                                                                                                  /* ---------- QUESTIONS (20 TYPES) ---------- */
+                                                                                                  const questions=[
+                                                                                                  {q:"I speak without a mouth and hear without ears. What am I?",a:["echo"]},
+                                                                                                  {q:"All mammals breathe air. Dolphins are mammals. What must be true?",a:["dolphins breathe air","breathe air"]},
+                                                                                                  {q:"What comes next: 2, 4, 8, 16, ?",a:["32"]},
+                                                                                                  {q:"A bat and a ball cost $1.10. Bat costs $1 more. Cost of ball?",a:["0.05","5 cents"]},
+                                                                                                  {q:"If all roses are flowers and some flowers fade quickly, what is the flaw?",a:["no flaw","none"]},
+                                                                                                  {q:"Find the odd one: Apple, Banana, Carrot, Mango",a:["carrot"]},
+                                                                                                  {q:"If A=1 and B=0, A OR B equals?",a:["1"]},
+                                                                                                  {q:"A train travels 60km in 1 hour. Speed?",a:["60"]},
+                                                                                                  {q:"Some cats are black. All black things are night. Flaw?",a:["false premise","incorrect premise"]},
+                                                                                                  {q:"Which weighs more: 1kg iron or 1kg cotton?",a:["same","equal"]},
+                                                                                                  {q:"If today is Monday, what day after 10 days?",a:["thursday"]},
+                                                                                                  {q:"What is always coming but never arrives?",a:["tomorrow"]},
+                                                                                                  {q:"If 5 machines make 5 items in 5 minutes, how long for 1 machine to make 1 item?",a:["5"]},
+                                                                                                  {q:"Logical fallacy: Attacking the person instead of argument?",a:["ad hominem"]},
+                                                                                                  {q:"What has keys but no locks?",a:["keyboard","piano"]},
+                                                                                                  {q:"All birds fly. Penguin is bird. Error?",a:["false premise","generalization"]},
+                                                                                                  {q:"If probability of rain is 0, will it rain?",a:["no"]},
+                                                                                                  {q:"If A AND B = 1, what must A and B be?",a:["both 1","1 and 1"]},
+                                                                                                  {q:"Which number is missing: 1, 1, 2, 3, 5, ?",a:["8"]},
+                                                                                                  {q:"What breaks when you speak it?",a:["silence"]}
+                                                                                                  ];
+
+                                                                                                  let index=0;
+                                                                                                  let life=3;
+
+                                                                                                  /* ---------- LOAD ---------- */
+                                                                                                  function loadQuestion(){
+                                                                                                    document.getElementById("qTitle").innerText=`Room ${index+1}`;
+                                                                                                      document.getElementById("question").innerText=questions[index].q;
+                                                                                                        document.getElementById("answer").value="";
+                                                                                                          document.getElementById("life").innerText="❤️❤️❤️";
+                                                                                                            document.getElementById("status").innerText="";
+                                                                                                              life=3;
+                                                                                                                speak("New room unlocked. Read the question.");
+                                                                                                                }
+
+                                                                                                                loadQuestion();
+
+                                                                                                                /* ---------- CHECK ---------- */
+                                                                                                                function checkAnswer(){
+                                                                                                                  let user=document.getElementById("answer").value.toLowerCase();
+                                                                                                                    let correct=questions[index].a;
+
+                                                                                                                      if(correct.some(c=>user.includes(c))){
+                                                                                                                          document.getElementById("status").innerHTML="✅ Correct!";
+                                                                                                                              speak("Correct. Well done.");
+                                                                                                                                  next();
+                                                                                                                                    }else{
+                                                                                                                                        life--;
+                                                                                                                                            document.getElementById("life").innerText="❤️".repeat(life);
+                                                                                                                                                if(life<=0){
+                                                                                                                                                      document.getElementById("status").innerHTML=
+                                                                                                                                                            `💡 Answer: <b>${correct[0]}</b><br>"Mistakes help us learn."`;
+                                                                                                                                                                  speak(`The correct answer is ${correct[0]}. Keep learning.`);
+                                                                                                                                                                        next();
+                                                                                                                                                                            }else{
+                                                                                                                                                                                  document.getElementById("status").innerText="❌ Try again.";
+                                                                                                                                                                                        speak("Try again.");
+                                                                                                                                                                                            }
+                                                                                                                                                                                              }
+                                                                                                                                                                                              }
+
+                                                                                                                                                                                              /* ---------- NEXT ---------- */
+                                                                                                                                                                                              function next(){
+                                                                                                                                                                                                setTimeout(()=>{
+                                                                                                                                                                                                    index++;
+                                                                                                                                                                                                        if(index<questions.length){
+                                                                                                                                                                                                              loadQuestion();
+                                                                                                                                                                                                                  }else{
+                                                                                                                                                                                                                        document.querySelector(".container").innerHTML=
+                                                                                                                                                                                                                              "<h2>🏆 Escape Completed!</h2><p>You solved all 20 challenges.</p>";
+                                                                                                                                                                                                                                    speak("Congratulations. You completed all challenges.");
+                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                          },2000);
+                                                                                                                                                                                                                                          }
+                                                                                                                                                                                                                                          </script>
+
+                                                                                                                                                                                                                                          </body>
+                                                                                                                                                                                                                                          </html>
